@@ -13,7 +13,6 @@ A sample is counted as solved only if the generated code passes the full staged 
 - **112 natural-language queries**
 - **One structural intent checker per query**
 - **Reusable checker template functions**
-- **Traceability metadata** 
 
 ## Task taxonomy
 
@@ -82,8 +81,6 @@ sglayout-benchmark/
     |-- ...
     `-- query_030.py
 ```
-
-Total structural intent checkers: **112** (= 26 + 56 + 30).
 
 ## Structural intent checker provenance
 
