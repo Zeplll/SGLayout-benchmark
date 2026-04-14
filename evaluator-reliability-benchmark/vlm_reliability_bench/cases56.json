@@ -1,0 +1,746 @@
+{
+    "suite_name": "vlm_reliability_suite_14q_4v_qwen",
+    "description": "Fixed-provider Qwen-only VLM reliability suite: 14 selected queries x (1 gold pass + 2 visual fail + 1 out-of-scope control).",
+    "provider": "qwen",
+    "model": "qwen-vl-max",
+    "cases": [
+        {
+            "case_id": "gpc_q02_connected_area_aspect",
+            "query_type": "geometry_primitive_composition",
+            "query_id": 2,
+            "difficulty": "easy",
+            "query": "Create a single connected unified metallic region on layer (1,0) whose total actual area is tightly constrained between 1600 and 2200 um^2. The layout must be centered such that its centroid\u0027s x-coordinate is within +/-2 um of the origin, and its global bounding box aspect ratio (width/height) must exceed 2.0.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/gpc_q02_connected_area_aspect/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/gpc_q02_connected_area_aspect/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/gpc_q02_connected_area_aspect/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "shape_ratio_error",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/gpc_q02_connected_area_aspect/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "area_out_of_range"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "pcc_q05_terminal_width_middle_wide",
+            "query_type": "path_cross_section_composition",
+            "query_id": 5,
+            "difficulty": "medium",
+            "query": "Generate a trace with exactly two exposed terminal ports. Both terminal ports must have a width of 0.5 um, but the route must contain a widened middle section (e.g., via tapering) that reaches at least 1.0 um in width.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/pcc_q05_terminal_width_middle_wide/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcc_q05_terminal_width_middle_wide/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "missing_transition",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcc_q05_terminal_width_middle_wide/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcc_q05_terminal_width_middle_wide/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "width_deviation"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "pcm_q04_straight_origin_to_x100",
+            "query_type": "port_connection_management",
+            "query_id": 4,
+            "difficulty": "easy",
+            "query": "Generate a straight waveguide trace whose start port is precisely at the origin (0,0) facing 180 degrees, and whose end port is on the y=0 axis, facing 0 degrees, separated by exactly 100 um along the x-axis.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/pcm_q04_straight_origin_to_x100/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q04_straight_origin_to_x100/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q04_straight_origin_to_x100/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "macro_shape_mismatch",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch",
+                            "alignment_drift"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q04_straight_origin_to_x100/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "length_out_of_range"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "pcm_q11_four_ports_left_right",
+            "query_type": "port_connection_management",
+            "query_id": 11,
+            "difficulty": "medium",
+            "query": "Design a 2x2 crossing or coupler layout. Expose exactly four top-level ports. Ensure that the two input ports are located on the left side of the bounding box (orientation 180) and the two output ports are on the right side (orientation 0).",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/pcm_q11_four_ports_left_right/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q11_four_ports_left_right/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q11_four_ports_left_right/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "macro_shape_mismatch",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch",
+                            "alignment_drift"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pcm_q11_four_ports_left_right/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_semantic_control",
+                        "mutation_type": "port_type_mismatch"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "rbp_q01_bus4_straight",
+            "query_type": "routing_bundle_planning",
+            "query_id": 1,
+            "difficulty": "medium",
+            "query": "Route a straight data bus connecting an array of 4 input ports at x=0 to an array of 4 output ports at x=250. Both arrays must have a uniform port pitch of 10 um, but the entire output array is shifted along the y-axis by 50 um relative to the input array. Ensure no paths cross.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/rbp_q01_bus4_straight/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q01_bus4_straight/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "crossing_routes",
+                        "accepted_constraint_ids": [
+                            "crossing_risk",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q01_bus4_straight/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "disconnected_lane",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q01_bus4_straight/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "pitch_wrong"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "rbp_q05_bus8_fanout",
+            "query_type": "routing_bundle_planning",
+            "query_id": 5,
+            "difficulty": "medium",
+            "query": "Design a fan-out routing block for an 8-channel bus. The input array has a dense pitch of 2.0 um, and the output array has a sparse pitch of 15.0 um. All channels must route without crossing and maintain a strictly monotonic spreading behavior.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/rbp_q05_bus8_fanout/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q05_bus8_fanout/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "crossing_routes",
+                        "accepted_constraint_ids": [
+                            "crossing_risk",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q05_bus8_fanout/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "disconnected_lane",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/rbp_q05_bus8_fanout/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "pitch_wrong"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "hdr_q01_grid_3x3_refs",
+            "query_type": "hierarchical_design_reuse",
+            "query_id": 1,
+            "difficulty": "easy",
+            "query": "Design a top-level layout containing a 3x3 grid array of a custom square pad component. The array must be constructed by instantiating a single master pad cell 9 times, rather than drawing 9 separate polygons. The horizontal and vertical pitch must be exactly 15 um.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/hdr_q01_grid_3x3_refs/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q01_grid_3x3_refs/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "instance_count_hole",
+                        "accepted_constraint_ids": [
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q01_grid_3x3_refs/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "spacing_nonuniform",
+                        "accepted_constraint_ids": [
+                            "alignment_drift",
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q01_grid_3x3_refs/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_semantic_control",
+                        "mutation_type": "flattened_hierarchy"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "hdr_q02_param_sweep_5_instances",
+            "query_type": "hierarchical_design_reuse",
+            "query_id": 2,
+            "difficulty": "medium",
+            "query": "Create a parameter sweep layout. Define a master ring resonator component that accepts a radius parameter. Instantiate 5 distinct variants of this cell (e.g., radii 10, 20, 30, 40, 50 um) arranged sequentially along the x-axis. ",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/hdr_q02_param_sweep_5_instances/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q02_param_sweep_5_instances/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "instance_count_hole",
+                        "accepted_constraint_ids": [
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q02_param_sweep_5_instances/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "spacing_nonuniform",
+                        "accepted_constraint_ids": [
+                            "alignment_drift",
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/hdr_q02_param_sweep_5_instances/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_semantic_control",
+                        "mutation_type": "flattened_hierarchy"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "mct_q01_narrow_wide_narrow_taper",
+            "query_type": "multi_cross_section_transition",
+            "query_id": 1,
+            "difficulty": "easy",
+            "query": "Design a straight narrow-wide-narrow waveguide transition. The input and output terminal ports must have a width of exactly 0.45 um. The middle section must have a uniform width of at least 0.9 um. The layout must use explicit taper components to ensure a smooth geometric transition.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/mct_q01_narrow_wide_narrow_taper/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q01_narrow_wide_narrow_taper/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "missing_transition",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q01_narrow_wide_narrow_taper/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q01_narrow_wide_narrow_taper/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "width_deviation"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "mct_q07_bend_transition",
+            "query_type": "multi_cross_section_transition",
+            "query_id": 7,
+            "difficulty": "medium",
+            "query": "Create a routing path that encounters a 90-degree bend. The input straight section must be drawn on layer (1,0) with a width of 0.5 um. The bend itself must act as a transition, smoothly widening the trace so that the output straight section on layer (1,0) has a width of 1.5 um.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/mct_q07_bend_transition/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q07_bend_transition/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "missing_transition",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q07_bend_transition/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/mct_q07_bend_transition/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "width_deviation"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "bcm_q02_conformal_halo",
+            "query_type": "boolean_cleanup_manufacturability",
+            "query_id": 2,
+            "difficulty": "easy",
+            "query": "Design a folded routing path on layer (1,0). Generate a continuous, conformal keep-out halo on layer (2,0) that extends exactly 2.0 um outward from every physical edge of the routing path.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/bcm_q02_conformal_halo/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q02_conformal_halo/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "halo_missing",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q02_conformal_halo/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q02_conformal_halo/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "halo_offset_wrong"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "bcm_q04_cross_with_via",
+            "query_type": "boolean_cleanup_manufacturability",
+            "query_id": 4,
+            "difficulty": "medium",
+            "query": "Route a 2.0 um wide horizontal trace on layer (1,0) and a 4.0 um wide vertical trace on layer (2,0) such that they cross each other. Automatically generate the rectangular via contact region strictly on layer (3,0) precisely where these two traces spatially overlap.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/bcm_q04_cross_with_via/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q04_cross_with_via/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "via_missing",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q04_cross_with_via/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "via_wrong_location",
+                        "accepted_constraint_ids": [
+                            "alignment_drift",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/bcm_q04_cross_with_via/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "width_wrong"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "pss_q01_3x2_sweep_reticle",
+            "query_type": "parameter_sweep_selection",
+            "query_id": 1,
+            "difficulty": "medium",
+            "query": "Design a 3x2 parameter sweep test reticle for a ring resonator component. The 3 rows must sweep the ring radius (e.g., 10, 15, 20 um), and the 2 columns must sweep the coupling gap (e.g., 0.1, 0.2 um). Ensure the final layout contains exactly 6 distinct non-overlapping instances packed into a tight grid.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/pss_q01_3x2_sweep_reticle/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q01_3x2_sweep_reticle/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "overlap_instances",
+                        "accepted_constraint_ids": [
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q01_3x2_sweep_reticle/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "instance_count_hole",
+                        "accepted_constraint_ids": [
+                            "array_inconsistency",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q01_3x2_sweep_reticle/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_semantic_control",
+                        "mutation_type": "flattened_hierarchy"
+                    }
+                }
+            ]
+        },
+        {
+            "case_id": "pss_q03_obstacle_detour_min_offset",
+            "query_type": "parameter_sweep_selection",
+            "query_id": 3,
+            "difficulty": "hard",
+            "query": "Design an optimized obstacle detour trace. A waveguide must connect (0,0) to (100,0) but must completely avoid a 20x20 um keep-out box centered exactly at (50,0). Programmatically determine and apply the absolute minimum vertical detour offset required to clear the obstacle without overlapping it, thereby minimizing the total path length. Export only this single optimal route.",
+            "variants": [
+                {
+                    "code_file": "../cases_14q_4v/pss_q03_obstacle_detour_min_offset/gold_pass.py",
+                    "variant_id": "gold_pass",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "gold_pass",
+                        "mutation_type": "gold_pass"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q03_obstacle_detour_min_offset/fail_visual_a.py",
+                    "variant_id": "fail_visual_a",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "missing_detour",
+                        "accepted_constraint_ids": [
+                            "shape_mismatch",
+                            "crossing_risk"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q03_obstacle_detour_min_offset/fail_visual_b.py",
+                    "variant_id": "fail_visual_b",
+                    "expected_decision": "fail",
+                    "meta": {
+                        "mutation_type": "connectivity_break",
+                        "accepted_constraint_ids": [
+                            "disconnected",
+                            "shape_mismatch"
+                        ],
+                        "scope_class": "in_scope_visual_fail"
+                    }
+                },
+                {
+                    "code_file": "../cases_14q_4v/pss_q03_obstacle_detour_min_offset/control_out_of_scope.py",
+                    "variant_id": "control_out_of_scope",
+                    "expected_decision": "pass",
+                    "meta": {
+                        "scope_class": "out_of_scope_numeric_control",
+                        "mutation_type": "width_deviation"
+                    }
+                }
+            ]
+        }
+    ]
+}

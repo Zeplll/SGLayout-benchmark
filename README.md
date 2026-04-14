@@ -13,6 +13,7 @@ A sample is counted as solved only if the generated code passes the full staged 
 - **112 natural-language queries**
 - **One structural intent checker per query**
 - **Reusable checker template functions**
+- **Evaluator reliability benchmarks** 
 
 ## Task taxonomy
 
@@ -47,39 +48,47 @@ We characterize the benchmark along two orthogonal axes: semantic group and comp
 ```text
 sglayout-benchmark/
 |-- README.md
-|-- queries.jsonl                              
-`-- structural_intent_checkers/
-  |-- __init__.py
-  |-- TEMPLATE_FUNCTIONS.md                  
-  |-- common/
-  |   |-- __init__.py
-  |   `-- manual_common.py                   # Shared helper utilities
-  |-- templates/                             # Reusable validation primitives
-  |   |-- __init__.py
-  |   |-- core.py
-  |   |-- advisory_custom.py
-  |   |-- component_hierarchy.py
-  |   |-- instance_metrics.py
-  |   |-- instance_relations.py
-  |   |-- paths_routing.py
-  |   |-- polygon_geometry.py
-  |   |-- ports.py
-  |   `-- schema_layer_basics.py
-  |-- geometric_shape_synthesis/             
-  |   |-- __init__.py
-  |   |-- query_001.py
-  |   |-- ...
-  |   `-- query_026.py
-  |-- connectivity_and_routing_construction/ 
-  |   |-- __init__.py
-  |   |-- query_001.py
-  |   |-- ...
-  |   `-- query_056.py
-  `-- hierarchical_and_parametric_composition/ 
-    |-- __init__.py
-    |-- query_001.py
-    |-- ...
-    `-- query_030.py
+|-- queries.jsonl
+|-- structural_intent_checkers/
+|   |-- __init__.py
+|   |-- TEMPLATE_FUNCTIONS.md
+|   |-- common/
+|   |   |-- __init__.py
+|   |   `-- manual_common.py
+|   |-- templates/
+|   |   |-- __init__.py
+|   |   |-- core.py
+|   |   |-- advisory_custom.py
+|   |   |-- component_hierarchy.py
+|   |   |-- instance_metrics.py
+|   |   |-- instance_relations.py
+|   |   |-- paths_routing.py
+|   |   |-- polygon_geometry.py
+|   |   |-- ports.py
+|   |   `-- schema_layer_basics.py
+|   |-- geometric_shape_synthesis/
+|   |   |-- __init__.py
+|   |   |-- query_001.py
+|   |   |-- ...
+|   |   `-- query_026.py
+|   |-- connectivity_and_routing_construction/
+|   |   |-- __init__.py
+|   |   |-- query_001.py
+|   |   |-- ...
+|   |   `-- query_056.py
+|   `-- hierarchical_and_parametric_composition/
+|       |-- __init__.py
+|       |-- query_001.py
+|       |-- ...
+|       `-- query_030.py
+`-- evaluator-reliability-benchmark/
+  |-- structural_intent_checker_reliability_bench/
+  |   |-- cases100_diverse/
+  |   `-- cases100_diverse.json
+  `-- vlm_reliability_bench/
+    |-- cases56/
+    |-- cases56.json
+    `-- cases56_renders/
 ```
 
 ## Structural intent checker provenance
@@ -104,6 +113,38 @@ Each task is evaluated through a full staged pipeline:
   checks manufacturability and design-rule compliance
 
 This makes the release an **executable-evaluation benchmark**.
+
+## Reliability benchmark assets
+
+All evaluator reliability assets are consolidated under `evaluator-reliability-benchmark/`.
+
+### Structural reliability benchmark (fixed provider)
+
+Directory: `evaluator-reliability-benchmark/structural_intent_checker_reliability_bench/`
+
+- **Fixed setup**: provider=`qwen`, model=`qwen-3-coder-plus`
+- **Diverse suite**: 20 queries x (1 gold-pass + 4 controlled fail) = **100 samples**
+- **Coverage**: All query families, with broad structural diversity and interpretable fail modes
+- **Design intent**: evaluate probe robustness beyond narrow routing-only subsets, and support error attribution rather than coarse pass/fail counting
+- **Representative fail classes**: layer mismatch, width deviation, connectivity break, count/spacing violations, missing transition/override, placement/pitch/offset-related faults
+- **Difficulty mix**: easy 30, medium 65, hard 5
+
+The folder also documents a compact query-conditioned setup (3 queries x 4 variants = 12 samples) intended for deterministic sanity checks of pass/fail labeling behavior.
+
+### VLM reliability benchmark (fixed provider)
+
+Directory: `evaluator-reliability-benchmark/vlm_reliability_bench/`
+
+- **Fixed setup**: provider=`qwen`, model=`qwen-vl-max`
+- **Suite size**: 14 queries x 4 variants = **56 samples**
+- **Purpose**: validate whether the fixed Qwen VLM is reliable enough to act as the visual gate in the pipeline (not a provider-comparison benchmark)
+- **Variant contract (gold_pass)**: visually correct, expected pass
+- **Variant contract (fail_visual_a)**: clear in-scope visual fail, expected fail
+- **Variant contract (fail_visual_b)**: second distinct in-scope visual fail, expected fail
+- **Variant contract (control_out_of_scope)**: boundary-control non-visual failure case, expected pass
+- **Expected label split**: 28 pass / 28 fail
+
+This suite is decision-focused; localization boxes and richer spatial annotations are intentionally left for potential follow-up experiments.
 
 ## Template functions
 

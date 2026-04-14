@@ -1,0 +1,1026 @@
+{
+  "suite_name": "probe_reliability_suite_100_diverse",
+  "description": "Diverse 100-sample probe reliability suite: 20 selected queries x (1 pass + 4 fail), covering all query types.",
+  "cases": [
+    {
+      "case_id": "gpc_q02_connected_area_aspect",
+      "query_type": "geometry_primitive_composition",
+      "query": "Create a single connected unified metallic region on layer (1,0) whose total actual area is tightly constrained between 1600 and 2200 um^2. The layout must be centered such that its centroid's x-coordinate is within +/-2 um of the origin, and its global bounding box aspect ratio (width/height) must exceed 2.0.",
+      "meta": {
+        "query_id": 2,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/gpc_q02_connected_area_aspect/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q02_connected_area_aspect/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_area_out_of_range",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q02_connected_area_aspect/fail_area_out_of_range.py",
+          "meta": {
+            "mutation_type": "area_out_of_range"
+          }
+        },
+        {
+          "variant_id": "fail_shape_ratio",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q02_connected_area_aspect/fail_shape_ratio.py",
+          "meta": {
+            "mutation_type": "shape_ratio_error"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q02_connected_area_aspect/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "gpc_q03_two_rect_sep_ratio",
+      "query_type": "geometry_primitive_composition",
+      "query": "Construct two non-overlapping rectangular test regions on layer (2,0) positioned along the x-axis. Their minimum edge-to-edge separation must be strictly between 3 and 8 um. Furthermore, the actual area of the left region must be at least twice the area of the right region.",
+      "meta": {
+        "query_id": 3,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/gpc_q03_two_rect_sep_ratio/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q03_two_rect_sep_ratio/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_overlap",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q03_two_rect_sep_ratio/fail_overlap.py",
+          "meta": {
+            "mutation_type": "spacing_error"
+          }
+        },
+        {
+          "variant_id": "fail_area_ratio",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q03_two_rect_sep_ratio/fail_area_ratio.py",
+          "meta": {
+            "mutation_type": "area_ratio_error"
+          }
+        },
+        {
+          "variant_id": "fail_count_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/gpc_q03_two_rect_sep_ratio/fail_count_wrong.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pcc_q01_waveguide_len_width_layer",
+      "query_type": "path_cross_section_composition",
+      "query": "Generate an optical waveguide route with a constant core width of 0.55 um on layer (1,0). The total path centerline length must be strictly between 130 and 170 um.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pcc_q01_waveguide_len_width_layer/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q01_waveguide_len_width_layer/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q01_waveguide_len_width_layer/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_length_out_of_range",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q01_waveguide_len_width_layer/fail_length_out_of_range.py",
+          "meta": {
+            "mutation_type": "length_out_of_range"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q01_waveguide_len_width_layer/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pcc_q03_core_with_cladding_offset",
+      "query_type": "path_cross_section_composition",
+      "query": "Design an optical waveguide on layer (1,0) that includes a continuous cladding enclosure on layer (2,0). The cladding must have a lateral offset (margin) strictly between 1.0 and 2.0 um from the core edge.",
+      "meta": {
+        "query_id": 3,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pcc_q03_core_with_cladding_offset/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q03_core_with_cladding_offset/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q03_core_with_cladding_offset/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_missing_cladding",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q03_core_with_cladding_offset/fail_missing_cladding.py",
+          "meta": {
+            "mutation_type": "layer_missing"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q03_core_with_cladding_offset/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pcc_q05_terminal_width_middle_wide",
+      "query_type": "path_cross_section_composition",
+      "query": "Generate a trace with exactly two exposed terminal ports. Both terminal ports must have a width of 0.5 um, but the route must contain a widened middle section (e.g., via tapering) that reaches at least 1.0 um in width.",
+      "meta": {
+        "query_id": 5,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pcc_q05_terminal_width_middle_wide/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q05_terminal_width_middle_wide/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q05_terminal_width_middle_wide/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_no_explicit_taper",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q05_terminal_width_middle_wide/fail_no_explicit_taper.py",
+          "meta": {
+            "mutation_type": "missing_transition"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcc_q05_terminal_width_middle_wide/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pom_q01_bend_override",
+      "query_type": "parameter_override_modeling",
+      "query": "Instantiate a standard 90-degree Euler bend component. Apply a partial override to its cross-section such that the core width is modified to 0.6 um, and exactly two distinct bounding-box cladding layers (e.g., layers (2,0) and (3,0)) are added with different lateral offsets. The core layer must remain unchanged.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pom_q01_bend_override/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q01_bend_override/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q01_bend_override/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_missing_override",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q01_bend_override/fail_missing_override.py",
+          "meta": {
+            "mutation_type": "missing_override"
+          }
+        },
+        {
+          "variant_id": "fail_not_bend",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q01_bend_override/fail_not_bend.py",
+          "meta": {
+            "mutation_type": "component_type_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pom_q09_straight_override",
+      "query_type": "parameter_override_modeling",
+      "query": "Instantiate a generic straight waveguide. Apply an inline cross-section override dictionary that explicitly modifies the default layer tuple to (5,0), while leaving all other default cross-section parameters (like width and port names) completely untouched.",
+      "meta": {
+        "query_id": 9,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pom_q09_straight_override/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q09_straight_override/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q09_straight_override/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_missing_override",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q09_straight_override/fail_missing_override.py",
+          "meta": {
+            "mutation_type": "missing_override"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pom_q09_straight_override/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pcm_q04_straight_origin_to_x100",
+      "query_type": "port_connection_management",
+      "query": "Generate a straight waveguide trace whose start port is precisely at the origin (0,0) facing 180 degrees, and whose end port is on the y=0 axis, facing 0 degrees, separated by exactly 100 um along the x-axis.",
+      "meta": {
+        "query_id": 4,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pcm_q04_straight_origin_to_x100/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q04_straight_origin_to_x100/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_length_out_of_range",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q04_straight_origin_to_x100/fail_length_out_of_range.py",
+          "meta": {
+            "mutation_type": "length_out_of_range"
+          }
+        },
+        {
+          "variant_id": "fail_port_direction_error",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q04_straight_origin_to_x100/fail_port_direction_error.py",
+          "meta": {
+            "mutation_type": "port_direction_error"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q04_straight_origin_to_x100/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pcm_q11_four_ports_left_right",
+      "query_type": "port_connection_management",
+      "query": "Design a 2x2 crossing or coupler layout. Expose exactly four top-level ports. Ensure that the two input ports are located on the left side of the bounding box (orientation 180) and the two output ports are on the right side (orientation 0).",
+      "meta": {
+        "query_id": 11,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pcm_q11_four_ports_left_right/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q11_four_ports_left_right/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_port_direction_error",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q11_four_ports_left_right/fail_port_direction_error.py",
+          "meta": {
+            "mutation_type": "port_direction_error"
+          }
+        },
+        {
+          "variant_id": "fail_port_count_error",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q11_four_ports_left_right/fail_port_count_error.py",
+          "meta": {
+            "mutation_type": "port_count_error"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pcm_q11_four_ports_left_right/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "rbp_q01_bus4_straight",
+      "query_type": "routing_bundle_planning",
+      "query": "Route a straight data bus connecting an array of 4 input ports at x=0 to an array of 4 output ports at x=250. Both arrays must have a uniform port pitch of 10 um, but the entire output array is shifted along the y-axis by 50 um relative to the input array. Ensure no paths cross.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/rbp_q01_bus4_straight/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q01_bus4_straight/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_channel_count",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q01_bus4_straight/fail_channel_count.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_pitch_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q01_bus4_straight/fail_pitch_wrong.py",
+          "meta": {
+            "mutation_type": "pitch_error"
+          }
+        },
+        {
+          "variant_id": "fail_crossing_routes",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q01_bus4_straight/fail_crossing_routes.py",
+          "meta": {
+            "mutation_type": "crossing_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "rbp_q05_bus8_fanout",
+      "query_type": "routing_bundle_planning",
+      "query": "Design a fan-out routing block for an 8-channel bus. The input array has a dense pitch of 2.0 um, and the output array has a sparse pitch of 15.0 um. All channels must route without crossing and maintain a strictly monotonic spreading behavior.",
+      "meta": {
+        "query_id": 5,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/rbp_q05_bus8_fanout/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q05_bus8_fanout/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_channel_count",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q05_bus8_fanout/fail_channel_count.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_pitch_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q05_bus8_fanout/fail_pitch_wrong.py",
+          "meta": {
+            "mutation_type": "pitch_error"
+          }
+        },
+        {
+          "variant_id": "fail_crossing_routes",
+          "label": "fail",
+          "code_file": "../cases100_diverse/rbp_q05_bus8_fanout/fail_crossing_routes.py",
+          "meta": {
+            "mutation_type": "crossing_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "hdr_q01_grid_3x3_refs",
+      "query_type": "hierarchical_design_reuse",
+      "query": "Design a top-level layout containing a 3x3 grid array of a custom square pad component. The array must be constructed by instantiating a single master pad cell 9 times, rather than drawing 9 separate polygons. The horizontal and vertical pitch must be exactly 15 um.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/hdr_q01_grid_3x3_refs/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q01_grid_3x3_refs/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_instance_count",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q01_grid_3x3_refs/fail_instance_count.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_flattened",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q01_grid_3x3_refs/fail_flattened.py",
+          "meta": {
+            "mutation_type": "hierarchy_error"
+          }
+        },
+        {
+          "variant_id": "fail_spacing_nonuniform",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q01_grid_3x3_refs/fail_spacing_nonuniform.py",
+          "meta": {
+            "mutation_type": "placement_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "hdr_q02_param_sweep_5_instances",
+      "query_type": "hierarchical_design_reuse",
+      "query": "Create a parameter sweep layout. Define a master ring resonator component that accepts a radius parameter. Instantiate 5 distinct variants of this cell (e.g., radii 10, 20, 30, 40, 50 um) arranged sequentially along the x-axis.",
+      "meta": {
+        "query_id": 2,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/hdr_q02_param_sweep_5_instances/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q02_param_sweep_5_instances/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_instance_count",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q02_param_sweep_5_instances/fail_instance_count.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_flattened",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q02_param_sweep_5_instances/fail_flattened.py",
+          "meta": {
+            "mutation_type": "hierarchy_error"
+          }
+        },
+        {
+          "variant_id": "fail_spacing_nonuniform",
+          "label": "fail",
+          "code_file": "../cases100_diverse/hdr_q02_param_sweep_5_instances/fail_spacing_nonuniform.py",
+          "meta": {
+            "mutation_type": "placement_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "mct_q01_narrow_wide_narrow_taper",
+      "query_type": "multi_cross_section_transition",
+      "query": "Design a straight narrow-wide-narrow waveguide transition. The input and output terminal ports must have a width of exactly 0.45 um. The middle section must have a uniform width of at least 0.9 um. The layout must use explicit taper components to ensure a smooth geometric transition.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/mct_q01_narrow_wide_narrow_taper/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q01_narrow_wide_narrow_taper/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q01_narrow_wide_narrow_taper/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_no_explicit_taper",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q01_narrow_wide_narrow_taper/fail_no_explicit_taper.py",
+          "meta": {
+            "mutation_type": "missing_transition"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q01_narrow_wide_narrow_taper/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "mct_q07_bend_transition",
+      "query_type": "multi_cross_section_transition",
+      "query": "Create a routing path that encounters a 90-degree bend. The input straight section must be drawn on layer (1,0) with a width of 0.5 um. The bend itself must act as a transition, smoothly widening the trace so that the output straight section on layer (1,0) has a width of 1.5 um.",
+      "meta": {
+        "query_id": 7,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/mct_q07_bend_transition/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q07_bend_transition/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q07_bend_transition/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_no_explicit_taper",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q07_bend_transition/fail_no_explicit_taper.py",
+          "meta": {
+            "mutation_type": "missing_transition"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/mct_q07_bend_transition/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "bcm_q02_conformal_halo",
+      "query_type": "boolean_cleanup_manufacturability",
+      "query": "Design a folded routing path on layer (1,0). Generate a continuous, conformal keep-out halo on layer (2,0) that extends exactly 2.0 um outward from every physical edge of the routing path.",
+      "meta": {
+        "query_id": 2,
+        "difficulty": "easy"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/bcm_q02_conformal_halo/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_halo_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q02_conformal_halo/fail_halo_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_halo_offset_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q02_conformal_halo/fail_halo_offset_wrong.py",
+          "meta": {
+            "mutation_type": "offset_error"
+          }
+        },
+        {
+          "variant_id": "fail_halo_missing",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q02_conformal_halo/fail_halo_missing.py",
+          "meta": {
+            "mutation_type": "layer_missing"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q02_conformal_halo/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "bcm_q04_cross_with_via",
+      "query_type": "boolean_cleanup_manufacturability",
+      "query": "Route a 2.0 um wide horizontal trace on layer (1,0) and a 4.0 um wide vertical trace on layer (2,0) such that they cross each other. Automatically generate the rectangular via contact region strictly on layer (3,0) precisely where these two traces spatially overlap.",
+      "meta": {
+        "query_id": 4,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/bcm_q04_cross_with_via/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_via_missing",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q04_cross_with_via/fail_via_missing.py",
+          "meta": {
+            "mutation_type": "layer_missing"
+          }
+        },
+        {
+          "variant_id": "fail_via_wrong_location",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q04_cross_with_via/fail_via_wrong_location.py",
+          "meta": {
+            "mutation_type": "placement_error"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q04_cross_with_via/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/bcm_q04_cross_with_via/fail_width_wrong.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pss_q01_3x2_sweep_reticle",
+      "query_type": "parameter_sweep_selection",
+      "query": "Design a 3x2 parameter sweep test reticle for a ring resonator component. The 3 rows must sweep the ring radius (e.g., 10, 15, 20 um), and the 2 columns must sweep the coupling gap (e.g., 0.1, 0.2 um). Ensure the final layout contains exactly 6 distinct non-overlapping instances packed into a tight grid.",
+      "meta": {
+        "query_id": 1,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pss_q01_3x2_sweep_reticle/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_instance_count",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q01_3x2_sweep_reticle/fail_instance_count.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_overlap_instances",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q01_3x2_sweep_reticle/fail_overlap_instances.py",
+          "meta": {
+            "mutation_type": "placement_error"
+          }
+        },
+        {
+          "variant_id": "fail_flattened",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q01_3x2_sweep_reticle/fail_flattened.py",
+          "meta": {
+            "mutation_type": "hierarchy_error"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q01_3x2_sweep_reticle/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pss_q05_five_tapers_sequence",
+      "query_type": "parameter_sweep_selection",
+      "query": "Construct a test block containing exactly 5 waveguide tapers. All tapers must transition from 0.5 um to 2.0 um in width. Their transition lengths must be generated as a strict arithmetic sequence (e.g., 10, 20, 30, 40, 50 um). Align all tapers by their input ports along the y-axis, ensuring exactly 10 um edge-to-edge vertical spacing between adjacent bounding boxes.",
+      "meta": {
+        "query_id": 5,
+        "difficulty": "medium"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pss_q05_five_tapers_sequence/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_count_wrong",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q05_five_tapers_sequence/fail_count_wrong.py",
+          "meta": {
+            "mutation_type": "count_error"
+          }
+        },
+        {
+          "variant_id": "fail_non_arithmetic",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q05_five_tapers_sequence/fail_non_arithmetic.py",
+          "meta": {
+            "mutation_type": "sequence_error"
+          }
+        },
+        {
+          "variant_id": "fail_width_transition",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q05_five_tapers_sequence/fail_width_transition.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_spacing_small",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q05_five_tapers_sequence/fail_spacing_small.py",
+          "meta": {
+            "mutation_type": "placement_error"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "pss_q03_obstacle_detour_min_offset",
+      "query_type": "parameter_sweep_selection",
+      "query": "Design an optimized obstacle detour trace. A waveguide must connect (0,0) to (100,0) but must completely avoid a 20x20 um keep-out box centered exactly at (50,0). Programmatically determine and apply the absolute minimum vertical detour offset required to clear the obstacle without overlapping it, thereby minimizing the total path length. Export only this single optimal route.",
+      "meta": {
+        "query_id": 3,
+        "difficulty": "hard"
+      },
+      "variants": [
+        {
+          "variant_id": "gold_pass",
+          "label": "pass",
+          "code_file": "../cases100_diverse/pss_q03_obstacle_detour_min_offset/gold_pass.py",
+          "meta": {
+            "mutation_type": "gold_pass"
+          }
+        },
+        {
+          "variant_id": "fail_layer_mismatch",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q03_obstacle_detour_min_offset/fail_layer_mismatch.py",
+          "meta": {
+            "mutation_type": "layer_mismatch"
+          }
+        },
+        {
+          "variant_id": "fail_width_deviation",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q03_obstacle_detour_min_offset/fail_width_deviation.py",
+          "meta": {
+            "mutation_type": "width_deviation"
+          }
+        },
+        {
+          "variant_id": "fail_no_detour",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q03_obstacle_detour_min_offset/fail_no_detour.py",
+          "meta": {
+            "mutation_type": "missing_detour"
+          }
+        },
+        {
+          "variant_id": "fail_connectivity_break",
+          "label": "fail",
+          "code_file": "../cases100_diverse/pss_q03_obstacle_detour_min_offset/fail_connectivity_break.py",
+          "meta": {
+            "mutation_type": "connectivity_break"
+          }
+        }
+      ]
+    }
+  ]
+}
