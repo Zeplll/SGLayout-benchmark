@@ -43,6 +43,32 @@ We characterize the benchmark along two orthogonal axes: semantic group and comp
 | Hierarchical and Parametric Composition | 30 | 4 | 4 | 22 |
 | Total | 112 | 26 | 46 | 40 |
 
+### Realized layout-scale statistics of the benchmark
+
+| Level | Stat | Inst. | Ports | Paths | Polys | Schema entries | Schema size (KB) | BBox area (um^2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 (`n=26`) | Mean | 5.92 | 1.46 | 1.12 | 5.62 | 14.12 | 6.70 | 2628.45 |
+|  | Median | 2.00 | 2.00 | 1.00 | 3.00 | 7.50 | 3.82 | 761.95 |
+|  | Max | 58.00 | 4.00 | 7.00 | 33.00 | 89.00 | 45.18 | 23082.56 |
+| L2 (`n=46`) | Mean | 7.40 | 3.40 | 3.24 | 8.36 | 22.40 | 10.11 | 7039.74 |
+|  | Median | 4.00 | 2.00 | 3.00 | 5.00 | 18.00 | 7.48 | 1600.00 |
+|  | Max | 37.00 | 20.00 | 12.00 | 48.00 | 67.00 | 36.61 | 40270.12 |
+| L3 (`n=40`) | Mean | 18.05 | 3.30 | 5.25 | 13.90 | 40.50 | 16.96 | 11972.77 |
+|  | Median | 8.50 | 2.00 | 3.00 | 8.00 | 22.00 | 9.08 | 1811.14 |
+|  | Max | 98.00 | 16.00 | 48.00 | 98.00 | 246.00 | 162.27 | 96510.75 |
+| Overall (`n=112`) | Mean | 10.89 | 2.91 | 3.47 | 9.71 | 26.98 | 11.78 | 7784.14 |
+|  | Median | 5.00 | 2.00 | 2.00 | 5.00 | 18.00 | 7.15 | 1590.28 |
+|  | Max | 98.00 | 20.00 | 48.00 | 98.00 | 246.00 | 162.27 | 96510.75 |
+
+This table complements the semantic Level-1/2/3 categorization with quantitative realized-layout scale indicators, including hierarchical instance count, exposed ports, path objects, flattened polygons, derived schema entries, schema size, and realized bounding-box area.
+1. `Instances` denote the recursively expanded hierarchical instance count in the realized layout, summing all placed instance nodes reachable from the top component.
+2. `Ports` denote the top-level exposed ports of the final layout.
+3. `Paths` denote the number of schema-recorded path objects.
+4. `Polygons` denote the number of top-level flattened polygons in the realized geometry.
+5. `Schema entries` denote a derived schema-aligned layout-object count, computed as `hierarchical instances + exposed ports + paths + flattened polygons`.
+6. `Schema size (KB)` denotes the serialized schema footprint, measured as the UTF-8 JSON size of the extracted schema.
+7. `BBox area` is computed from the top-level union bounding box of the realized layout as `width x height`.
+
 ## Repository layout
 
 ```text
